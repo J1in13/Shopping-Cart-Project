@@ -26,5 +26,23 @@ let CafeMenu =  [
 {name: "Artisan Hot Chocolate", price: 9.50, type: "drink", stock: 13},
 ]
 
+let item = { name: "fgsad", price: 600};
+function inject(item) {
+    const container = document.insertAdjacentHTML(
+        "beforeend"
+            <h1 class="card-title">Cafe Affogato</h1>
+            <img 
+            class="card-img"
+            src="imgs/Affogato.webp"
+            alt="Affogato"
+            >
+            <p class="card-price">$5090</p>
+            <button class="card-btn">Add to Cart</button>
+
+    )
 
 
+
+
+
+}
