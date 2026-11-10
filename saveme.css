@@ -9,9 +9,9 @@ body,
 }
 
 body {
-    background-color: #dfb5408e;
+    background-color: #e2b8458e;
     color: #333;
-    font-family: ui-sans-serif, "Tangerine", sans-serif;
+    font-family: "Tangerine", ui-sans-serif, sans-serif;
     font-weight: 400;
     font-style: normal;
 }
@@ -25,7 +25,7 @@ body {
     flex-direction: column;
     justify-content: space-around;
     background-color: #fff;
-    color: #76cf42;
+    color: #ffd20a;
     width: 35rem;
     height: 55rem;
     border-radius: 0.8rem;
@@ -39,6 +39,8 @@ body {
     text-align: center;
     font-size: 4.5rem;
     font-weight: 600;
+    color: #815a05;
+    /* text-shadow: 0rem 2px 4px rgb(255, 6, 6); */
     /* font-weight: bold; */
     /* margin-bottom: 1rem; */
 }
@@ -56,6 +58,7 @@ body {
     /* font-style: "Tangerine", cursive; */
     /* font-weight: 500; */
     margin-bottom: 1.8rem;
+    text-shadow: 0 5px 5px #815a05;
 }
 .card-btn {
     height: 4rem;
