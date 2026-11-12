@@ -1,29 +1,30 @@
 let CafeMenu =  [
-{name: "Croquembouche", price: 175, type: "food", stock: 2},
-{name: "Mille Feuille", price: 7, type: "food", stock: 12},
-{name: "Madeleines", price: 5.99, type: "food", stock: 9},
-{name: "Financier", price: 2.95, type: "food", stock: 8},
-{name: "Gâteau St. Honoré", price: 48, type: "food", stock: 3},
-{name: "Gâteau Basque", price: 52.95, type: "food", stock: 3},
-{name: "Mille Crêpe Slice", price: 10, type: "food", stock: 12},
-{name: "Tiramisu", price: 8, type: "food", stock: 10},
-{name: "Strawberry Cream Pie", price: 45, type: "food", stock: 4},
-{name: "Ice Cream Pie", price: 25.99, type: "food", stock: 3},
-{name: "Pavlova", price: 7.50, type: "food", stock: 5},
-{name: "Panna Cotta", price: 9.99, type: "food", stock: 4},
-{name: "Crème Brûlée", price: 8, type: "food", stock: 9},
-{name: "Macarons (2 dozen)", price: 65, type: "food", stock: 2},
-{name: "Chocolate Dulce de Leche (slice)", price: 9.99, type: "food", stock: 16},
-{name: "Marble Loaf Cake", price: 25, type: "food", stock: 3},
-{name: "Baked Alaska", price: 80, type: "food", stock: 3},
+{name: "Croquembouche", title: "Croquembouche", price: 175, type: "food", stock: 2, img: "imgs/Croquembouche-picture.webp"}, 
+{name: "Mille Feuille", title: "Mille Feuille", price: 7, type: "food", stock: 12, img: "imgs/Mille Feuille.webp"},
+{name: "Madeleines", title: "Madeleines", price: 5.99, type: "food", stock: 9, img: "imgs/madeleines.jpg"},
+{name: "Financier", title: "Financier", price: 2.95, type: "food", stock: 8, img: "imgs/Financiers-5-596x561.jpg"},
+{name: "Gâteau St. Honoré", title: "Gâteau St. Honoré", price: 48, type: "food", stock: 3, img: "imgs/Gâteau St. Honoré.webp"},
+{name: "Gâteau Basque", title: "Gâteau Basque", price: 52.95, type: "food", stock: 3, img: "imgs/Gâteau Basque.jpg"},
+{name: "Mille Crêpe Slice", title: "Strawberry Mille Crêpe Slice", price: 10, type: "food", stock: 12, img: "imgs/Mille Crêpe but better.jpg"},
+{name: "Tiramisu", title: "Tiramisu", price: 8, type: "food", stock: 10, img: ""},
+{name: "Strawberry Cream Pie", title: "Strawberry Cream Pie", price: 45, type: "food", stock: 4, img: "imgs/PieChallenge-22-678x1024.webp"},
+{name: "Ice Cream Pie", title: "Dulce de Leche Ice Cream Pie", price: 25.99, type: "food", stock: 3, img: "imgs/mare_dulce_de_leche_ice_cream_pie_with_mocha_fudge_sauce_v.webp"},
+{name: "Pavlova", title: "Pavlova", price: 7.50, type: "food", stock: 5, img: "imgs/pavlova3.jpg"},
+{name: "Panna Cotta", title: "Layered Panna Cotta", price: 9.99, type: "food", stock: 4, img: "imgs/Strawberry-Panna-Cotta-with-Chocolate-1025x1536.webp"},
+{name: "Crème Brûlée", title: "Passionfruit Crème Brûlée", price: 8, type: "food", stock: 9, img: "imgs/sugarfree-passionfruit-creme-brulee.webp"},
+{name: "Hot Chocolate", title: "Hot Chocolate", price: 5.75, type: "drink", stock: 17, img: "imgs/HotChocolate.jpg"},
+{name: "Macarons (2 dozen)", title: "Macarons", price: 65, type: "food", stock: 2, img: "imgs/macaron.webp"},
+{name: "Chocolate Dulce de Leche (slice)", title: "Chocolate Dulce de Leche Cake (slice)", price: 9.99, type: "food", stock: 16, img: "imgs/choc_dulce_de_leche_slice.webp"},
+{name: "Marble Loaf Cake", title: "Marble Loaf Cake", price: 25, type: "food", stock: 3, img: "imgs/chocolate-vanilla-marble-loaf-cake.jpg"},
+{name: "Baked Alaska", title: "Baked Alaska", price: 80, type: "food", stock: 3, img: "imgs/baked-alaska-index-6512ea50bf468.avif"},
 
-{name: "Water", price: 2.99, type: "drink", stock: 20},
-{name: "Coffee", price: 5.99, type: "drink", stock: 21},
-{name: "Affogato", price: 9.99, type: "drink", stock: 15},
-{name: "Tea", price: 6.25, type: "drink", stock: 19},
-{name: "Milk Tea", price: 7.50, type: "drink", stock: 25},
-{name: "Hot Chocolate", price: 5.75, type: "drink", stock: 17},
-{name: "Artisan Hot Chocolate", price: 9.50, type: "drink", stock: 13},
+{name: "Water", title: "Fiji Water", price: 2.99, type: "drink", stock: 20, img: "imgs/overpricedFancyWater.webp"},
+{name: "Coffee", title: "Freshly Brewed Coffee", price: 5.99, type: "drink", stock: 21, img: "imgs/NOT_A_LATTE.png"},
+{name: "Affogato", title: "Cafe Affogato", price: 9.99, type: "drink", stock: 15, img: "imgs/Affogato.webp"},
+{name: "Tea", title: "Cafe Signature Tea", price: 6.25, type: "drink", stock: 19, img: "imgs/regular_NOT-MILK_tea.jpg"},
+{name: "Milk Tea", title: "Freshly Brewed Milk Tea", price: 7.50, type: "drink", stock: 25, img: "imgs/fancy_tea.jpg"},
+{name: "Hot Chocolate", title: "Hot Chocolate", price: 5.75, type: "drink", stock: 17, img: "imgs/HotChocolate.jpg"},
+{name: "Artisan Hot Chocolate", title: "Artisan Hot Chocolate", price: 9.50, type: "drink", stock: 13, img: "imgs/fancier_hot_choc.jpg"},
 ]
 
 let item = { name: "fgsad", price: 600};
@@ -31,11 +32,16 @@ function inject(item) {
   const container = document.querySelector(".container");
   container.insertAdjacentHTML(
     "beforeend",
-    `<div class="card">
-        <h2 class="card-header">${item.name}</h2>
-        <img src="${item.img}" alt="" />
-        <p>filler filler filler</p>
-      </div> `,
+    `<div class="card" data-item="${item.name}">
+    <h2 class="card-title">${item.title}</h2>
+      <img 
+      class="card-img"
+      src="${item.img}"
+      alt="${item.name}"
+      >
+      <p class="card-price">$${item.price}</p>
+      <button class="card-btn">Add to Cart</button>
+    </div>`,
   );
 }
 
@@ -47,3 +53,8 @@ buttons.forEach((button) =>
     //items[data-item]
   }),
 );
+
+for (let i = 0; i < CafeMenu.length; i++) {
+  inject(CafeMenu[i]);
+}
+// inject(CafeMenu[0]);
