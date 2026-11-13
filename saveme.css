@@ -17,8 +17,35 @@ body {
 }
 
 /* system-ui ui-sans-serif, sans-serif; */
-
-
+.Top {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 8rem;
+    width: 100%;
+    /* color: #fff; */
+    background-color: linear-gradient( #834f00a4, #e2b84567);
+    /* background-color: #e2b8458e; */
+    /* background-color: #f5f5dc; */
+}
+.Top h1 {
+    justify-content: center;
+    text-align: center;
+    font-size: 6rem;
+    font-weight: 600;
+    color: #815a05;
+    -webkit-text-stroke-width: 0.3px;
+    -webkit-text-stroke-color: #7E8E7B;
+    /* text-shadow: 0rem 2px 4px rgb(255, 6, 6); */
+    /* font-weight: bold; */
+    /* margin-bottom: 1rem; */
+}
+.container {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-around;
+}
 
 .card {
     display: flex;
@@ -38,12 +65,7 @@ body {
     /* transition: transform 0.2s ease-in-out; */
 }
 
-.container {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: space-around;
-}
+
 
 .card-title {
     text-align: center;
@@ -58,7 +80,7 @@ body {
 }
 .card-img {
     width: 30rem;
-    height: 45rem;
+    height: 35rem;
     object-fit: cover;
     border-radius: 0.8rem;
     /* margin-bottom: 1rem; */
