@@ -19,23 +19,27 @@ body {
 /* system-ui ui-sans-serif, sans-serif; */
 .Top {
     display: flex;
-    justify-content: center;
+    justify-content: space-around;
     align-items: center;
-    height: 8rem;
+    height: 9.5rem;
     width: 100%;
     /* color: #fff; */
-    background-color: linear-gradient( #834f00a4, #e2b84567);
-    /* background-color: #e2b8458e; */
-    /* background-color: #f5f5dc; */
+    background-image: linear-gradient( #834f00fa, #e2b845b2);
+
+    flex-direction: row;
+    flex-wrap: wrap;
+    /* border: 1px solid #3A4238; */
+    /* padding: 16px; */
 }
 .Top h1 {
+    margin-top: 0.7rem;
     justify-content: center;
     text-align: center;
-    font-size: 6rem;
+    font-size: 7rem;
     font-weight: 600;
-    color: #815a05;
-    -webkit-text-stroke-width: 0.3px;
-    -webkit-text-stroke-color: #7E8E7B;
+    color: #462e0a;
+    -webkit-text-stroke-width: 1px;
+    -webkit-text-stroke-color: #b6650994;
     /* text-shadow: 0rem 2px 4px rgb(255, 6, 6); */
     /* font-weight: bold; */
     /* margin-bottom: 1rem; */

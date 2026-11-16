@@ -45,16 +45,31 @@ function inject(item) {
   );
 }
 
+
+
+for (let i = 0; i < CafeMenu.length; i++) {
+  inject(CafeMenu[i]);
+  // inject(CafeMenu[0]); 
+}
+
+let cart = [];
+
 const buttons = document.querySelectorAll("button");
 buttons.forEach((button) =>
   button.addEventListener("click", function (event) {
     console.log(event.target.closest(".card").getAttribute("data-item"));
+    cart.push(event.target.closest(".card").getAttribute("data-item"));
+    console.log(cart);
     //go find item in array
     //items[data-item]
   }),
 );
 
-for (let i = 0; i < CafeMenu.length; i++) {
-  inject(CafeMenu[i]);
+cart.forEach((item) => {
+  if (item === "Croquembouche") {
+    console.log("Croquembouche is in the cart");
+  }
 }
-// inject(CafeMenu[0]);
+
+
+
