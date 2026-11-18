@@ -27,7 +27,7 @@ let CafeMenu =  [
 {name: "Artisan Hot Chocolate", title: "Artisan Hot Chocolate", price: 8.99, type: "drink", stock: 13, img: "imgs/fancier_hot_choc.jpg"},
 ]
 
-let item = { name: "fgsad", price: 600};
+// let item = { name: "fgsad", price: 600};
 function inject(item) {
   const container = document.querySelector(".container");
   container.insertAdjacentHTML(
@@ -54,22 +54,43 @@ for (let i = 0; i < CafeMenu.length; i++) {
 
 let cart = [];
 
-const buttons = document.querySelectorAll("button");
-buttons.forEach((button) =>
+const cardButtons = document.querySelectorAll("button.card-btn");
+cardButtons.forEach((button) =>
   button.addEventListener("click", function (event) {
     console.log(event.target.closest(".card").getAttribute("data-item"));
     cart.push(event.target.closest(".card").getAttribute("data-item"));
     console.log(cart);
     //go find item in array
     //items[data-item]
-  }),
-);
-
 cart.forEach((item) => {
   if (item === "Croquembouche") {
     console.log("Croquembouche is in the cart");
   }
 }
+);  
+  }),
+);
+
+// const shopButtons = document.querySelectorAll("button.shopping-cart-btn");
+// shopButtons.forEach((button) =>
+//   button.addEventListener("click", function (event) {
+
+//     console.log(cart);
 
 
-
+function showitem(item) {
+  const container = document.querySelector(".container");
+  container.insertAdjacentHTML(
+    "beforeend",
+    `<div class="card" data-item="${item.name}">
+    <h2 class="card-title">${item.title}</h2>
+      <img 
+      class="card-img"
+      src="${item.img}"
+      alt="${item.name}"
+      >
+      <p class="card-price">$${item.price}</p>
+      <button class="card-btn">Add to Cart</button>
+    </div>`,
+  );
+}
