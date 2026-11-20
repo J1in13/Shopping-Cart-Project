@@ -94,3 +94,26 @@ function showitem(item) {
     </div>`,
   );
 }
+
+document.querySelector("form").addEventListener("submit", function
+(event) {
+  event.preventDefault();
+  let x = document.querySelector("#coupon").value;
+  console.log (x);
+  x.textContent = "";
+
+
+
+
+
+
+});
+
+
+
+
+
+
+
+
+
