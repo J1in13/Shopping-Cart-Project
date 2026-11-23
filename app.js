@@ -32,7 +32,7 @@ function inject(item) {
   const container = document.querySelector(".container");
   container.insertAdjacentHTML(
     "beforeend",
-    `<div class="card" data-item="${item.name}">
+    `<div class="card" data-item="CafeMenu[]">
     <h2 class="card-title">${item.title}</h2>
       <img 
       class="card-img"
@@ -79,37 +79,48 @@ cart.forEach((item) => {
 
 
 function showitem(item) {
-  const container = document.querySelector(".container");
+  const container = document.querySelector(".cart");
   container.insertAdjacentHTML(
     "beforeend",
-    `<div class="card" data-item="${item.name}">
-    <h2 class="card-title">${item.title}</h2>
+    `<div class="eachItem">
+      <button class="close-btn">x</button>
+      <h1 class="confirm-ask">Confirm Purchase?</h1>
+      <h2 class="name">${item.title}</h2>
       <img 
       class="card-img"
       src="${item.img}"
       alt="${item.name}"
       >
       <p class="card-price">$${item.price}</p>
-      <button class="card-btn">Add to Cart</button>
-    </div>`,
+      <div class="button-container">
+          <button class="add-btn">+</button> 
+          <button class="remove-btn">-</button>
+      </div>
+      
+  </div> `,
   );
 }
 
-document.querySelector("form").addEventListener("submit", function
-(event) {
-  event.preventDefault();
-  let x = document.querySelector("#coupon").value;
-  console.log (x);
-  x.textContent = "";
+// document.querySelector("form").addEventListener("submit", function
+// (event) {
+//   event.preventDefault();
+//   let x = document.querySelector("#coupon").value;
+//   console.log (x);
+//   x.textContent = "";
+// });
+
+const cartButtons = document.querySelectorAll("button.card-btn");
+cardButtons.forEach((button) =>
+  button.addEventListener("click", function (event) {
+    // console.log(event.target.closest(".card").getAttribute("data-item"));
+    // cart.push(event.target.closest(".card").getAttribute("data-item"));
+    showitem(button);
+    //go find item in array
+    //items[data-item]
 
 
-
-
-
-
-});
-
-
+  }),
+);
 
 
 
