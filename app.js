@@ -32,7 +32,7 @@ function inject(item) {
   const container = document.querySelector(".container");
   container.insertAdjacentHTML(
     "beforeend",
-    `<div class="card" data-item="CafeMenu[]">
+    `<div class="card" data-item="CafeMenu[20]">
     <h2 class="card-title">${item.title}</h2>
       <img 
       class="card-img"
@@ -80,16 +80,21 @@ cart.forEach((item) => {
 
 function showitem(item) {
   const container = document.querySelector(".cart");
+  let text = item.split("");
+  for (let i = 0; i <= text.length; i++) {
+    if (text[i] == "1")
+      
+  }
   container.insertAdjacentHTML(
     "beforeend",
     `<div class="eachItem">
       <button class="close-btn">x</button>
       <h1 class="confirm-ask">Confirm Purchase?</h1>
-      <h2 class="name">${item.title}</h2>
+      <h2 class="name">${text}</h2>
       <img 
       class="card-img"
-      src="${item.img}"
-      alt="${item.name}"
+      src="imgs/${item}.webp"
+      alt="${item}"
       >
       <p class="card-price">$${item.price}</p>
       <div class="button-container">
@@ -112,17 +117,18 @@ function showitem(item) {
 const cartButtons = document.querySelectorAll("button.card-btn");
 cardButtons.forEach((button) =>
   button.addEventListener("click", function (event) {
-    // console.log(event.target.closest(".card").getAttribute("data-item"));
+    ditem = event.target.closest(".card").getAttribute("data-item");
     // cart.push(event.target.closest(".card").getAttribute("data-item"));
-    showitem(button);
+    console.log(ditem);
+    showitem(ditem);
     //go find item in array
     //items[data-item]
 
 
   }),
 );
-
-
+showitem("Affogato");
+// CafeMenu[20]
 
 
 
