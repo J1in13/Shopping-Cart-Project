@@ -27,6 +27,9 @@ let CafeMenu =  [
 {name: "Artisan Hot Chocolate", title: "Artisan Hot Chocolate", price: 8.99, type: "drink", stock: 13, img: "imgs/fancier_hot_choc.jpg"},
 ]
 
+let cart = {};
+let cartTotal = 0;
+
 // let item = { name: "fgsad", price: 600};
 function inject(item) {
   const container = document.querySelector(".container");
@@ -34,10 +37,7 @@ function inject(item) {
     "beforeend",
     `<div class="card" data-item="CafeMenu[20]">
     <h2 class="card-title">${item.title}</h2>
-      <img 
-      class="card-img"
-      src="${item.img}"
-      alt="${item.name}"
+      <img class="card-img" src="${item.img}" alt="${item.name}"
       >
       <p class="card-price">$${item.price}</p>
       <button class="card-btn">Add to Cart</button>
@@ -45,31 +45,30 @@ function inject(item) {
   );
 }
 
+CafeMenu.forEach(inject);
+
+// for (let i = 0; i < CafeMenu.length; i++) {
+//   inject(CafeMenu[i]);
+//   // inject(CafeMenu[0]); 
+// }
 
 
-for (let i = 0; i < CafeMenu.length; i++) {
-  inject(CafeMenu[i]);
-  // inject(CafeMenu[0]); 
-}
 
-let cart = [];
-
-const cardButtons = document.querySelectorAll("button.card-btn");
-cardButtons.forEach((button) =>
-  button.addEventListener("click", function (event) {
-    console.log(event.target.closest(".card").getAttribute("data-item"));
-    cart.push(event.target.closest(".card").getAttribute("data-item"));
-    console.log(cart);
-    //go find item in array
-    //items[data-item]
-cart.forEach((item) => {
-  if (item === "Croquembouche") {
-    console.log("Croquembouche is in the cart");
-  }
-}
-);  
-  }),
-);
+// const cardButtons = document.querySelectorAll("button.card-btn");
+// cardButtons.forEach((button) =>
+//   button.addEventListener("click", function (event) {
+//     console.log(event.target.closest(".card").getAttribute("data-item"));
+//     cart.push(event.target.closest(".card").getAttribute("data-item"));
+//     console.log(cart);
+//     //go find item in array
+//     //items[data-item]
+//   cart.forEach((item) => {
+//     if (item === "Croquembouche") {
+//       console.log("Croquembouche is in the cart");
+//     }
+//   });  
+//   }),
+// );
 
 // const shopButtons = document.querySelectorAll("button.shopping-cart-btn");
 // shopButtons.forEach((button) =>
@@ -77,14 +76,71 @@ cart.forEach((item) => {
 
 //     console.log(cart);
 
+// ADD BUTTONS
+const addButtons = document.querySelectorAll("button.add-btn");
+cardButtons.forEach((button) =>
+  button.addEventListener("click", function (event) { //waits for click
+    let dataItem = event.target.closest(".card").getAttribute("data-item");
+    //identifies clicked button
+    //finda the product card containg that button, gets that product
+    addToCart(CafeMenu[dataItem], dataItem)
+  }),
+);
+// MINUS BUTTONS
+const minusButtons = document.querySelectorAll("button.remove-btn");
+cardButtons.forEach((button) =>
+  button.addEventListener("click", function (event) { //waits for click
+    let dataItem = event.target.closest(".card").getAttribute("data-item");
+    //identifies clicked button
+    //finda the product card containg that button, gets that product
+    removeFromCart(CafeMenu[dataItem], dataItem)
+  }),
+);
+
+//ADD FOOD TO CART
+function addToCart(item, id) {
+  const entries = document.getElementById("entries"); //finds area wher cart products appear
+  if (item.stock > 0) { //if in stock
+    if (cart[id]) { //if the product is already in stock
+      if (cart[id].qty < Number(item.stock)) {
+        cart[id].qty++;
+        cartTotal += Number(item.price);
+        let entryAmt = document.getElementById(`${id}amt`);
+        let entry = document.getElementById(id);
+        entryAmt.remove();
+        entry.insertAdjacentHTML(
+        "beforeend",
+        `<p id`,          
+        )
+      }
+
+
+
+    }
+
+
+
+
+  }
+
+
+
+
+
+
+}
 
 function showitem(item) {
   const container = document.querySelector(".cart");
   let text = item.split("");
+  let price = "$";
   for (let i = 0; i <= text.length; i++) {
-    if (text[i] == "1")
-      
+    if (text[i] == i) {
+      price += `${i} `;
+    }
+
   }
+
   container.insertAdjacentHTML(
     "beforeend",
     `<div class="eachItem">
@@ -96,7 +152,7 @@ function showitem(item) {
       src="imgs/${item}.webp"
       alt="${item}"
       >
-      <p class="card-price">$${item.price}</p>
+      <p class="card-price">${price}</p>
       <div class="button-container">
           <button class="add-btn">+</button> 
           <button class="remove-btn">-</button>
@@ -127,7 +183,7 @@ cardButtons.forEach((button) =>
 
   }),
 );
-showitem("Affogato");
+showitem("Affogato123");
 // CafeMenu[20]
 
 
