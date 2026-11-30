@@ -11,12 +11,12 @@ let CafeMenu =  [
 {name: "Ice Cream Pie", title: "Dulce de Leche Ice Cream Pie", price: 25.99, type: "food", stock: 3, img: "imgs/mare_dulce_de_leche_ice_cream_pie_with_mocha_fudge_sauce_v.webp"},
 {name: "Pavlova", title: "Pavlova", price: 7.50, type: "food", stock: 5, img: "imgs/pavlova3.jpg"},
 {name: "Panna Cotta", title: "Layered Panna Cotta", price: 9.99, type: "food", stock: 4, img: "imgs/Strawberry-Panna-Cotta-with-Chocolate-1025x1536.webp"},
-{name: "Crème Brûlée", title: "Passionfruit Crème Brûlée", price: 8.99, type: "food", stock: 9, img: "imgs/sugarfree-passionfruit-creme-brulee.webp"},
+{name: "Crème Brûlée", title: "Passionfruit Crème Brûlée", price: 8.99, type: "food", stock: 9, img: "imgs/CBrulee.webp"},
 {name: "Hot Chocolate", title: "Hot Chocolate", price: 5.75, type: "drink", stock: 17, img: "imgs/HotChocolate.jpg"},
 {name: "Macarons (2 dozen)", title: "Macarons", price: 65, type: "food", stock: 2, img: "imgs/macaron.webp"},
 {name: "Chocolate Dulce de Leche (slice)", title: "Chocolate Dulce de Leche Cake", price: 9.99, type: "food", stock: 16, img: "imgs/choc_dulce_de_leche_slice.webp"},
 {name: "Marble Loaf Cake", title: "Marble Loaf Cake", price: 25, type: "food", stock: 3, img: "imgs/chocolate-vanilla-marble-loaf-cake.jpg"},
-{name: "Baked Alaska", title: "Baked Alaska", price: 80, type: "food", stock: 3, img: "imgs/baked-alaska-index-6512ea50bf468.avif"},
+{name: "Baked Alaska", title: "Baked Alaska", price: 80, type: "food", stock: 3, img: "imgs/Baked Alaska.webp"},
 
 {name: "Water", title: "Fiji Water", price: 2.99, type: "drink", stock: 20, img: "imgs/overpricedFancyWater.webp"},
 {name: "Coffee", title: "Freshly Brewed Coffee", price: 5.99, type: "drink", stock: 21, img: "imgs/NOT_A_LATTE.png"},
@@ -110,24 +110,24 @@ function addToCart(item, id) {
         entryAmt.remove();
         entry.insertAdjacentHTML(
         "beforeend",
-        `<p id`,          
-        )
-      }
-
-
-
+        `<p id="${id}amt">x${cart[id].qty}</p>`     
+        );}
     }
-
-
-
-
+    else {
+      cart[id] = item;
+      cart[id].qty = 1;
+      cartTotal = Number(item.price);
+      entries.insertAdjacentHTML(
+        "beforeend",
+        `<div id="${id}" class="entry">
+        <h2>${item.name}</h2>
+        <p id="${id}amt">x1</p>
+        </div>`  
+      );}
+      updateQuantity(id);
+      updateTotal();
+      document.querySelector(".pop").style.display = "block";
   }
-
-
-
-
-
-
 }
 
 function showitem(item) {
