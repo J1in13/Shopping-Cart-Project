@@ -54,21 +54,23 @@ CafeMenu.forEach(inject);
 
 
 
-// const cardButtons = document.querySelectorAll("button.card-btn");
-// cardButtons.forEach((button) =>
-//   button.addEventListener("click", function (event) {
-//     console.log(event.target.closest(".card").getAttribute("data-item"));
-//     cart.push(event.target.closest(".card").getAttribute("data-item"));
-//     console.log(cart);
-//     //go find item in array
-//     //items[data-item]
-//   cart.forEach((item) => {
-//     if (item === "Croquembouche") {
-//       console.log("Croquembouche is in the cart");
-//     }
-//   });  
-//   }),
-// );
+const cardButtons = document.querySelectorAll("button.card-btn");
+cardButtons.forEach((button) =>
+  button.addEventListener("click", function (event) {
+    console.log(event.target.closest(".card").getAttribute("data-item"));
+    cart.push(event.target.closest(".card").getAttribute("data-item"));
+    console.log(cart);
+    //go find item in array
+    //items[data-item]
+  cart.forEach((item) => {
+    if (item === "Croquembouche") {
+      console.log("Croquembouche is in the cart");
+    }
+
+
+  });  
+  }),
+);
 
 // const shopButtons = document.querySelectorAll("button.shopping-cart-btn");
 // shopButtons.forEach((button) =>
@@ -183,10 +185,33 @@ cardButtons.forEach((button) =>
 
   }),
 );
-showitem("Affogato123");
+// showitem("Affogato123");
 // CafeMenu[20]
 
 
+// entries.insertAdjacentHTML(
+//   "beforeend",
+//   `<div id="${id}" class="entry">
+//   <h2>${item.name}</h2>
+//   <p id="${id}amt">x1</p>
+//   </div>`  
+// );
 
-
-
+function dif_inject(item) {
+  const entries = document.querySelector(".entries");
+  entries.insertAdjacentHTML(
+    "beforeend",
+    `<div id="1" class="entry"> 
+        <h2>Chocolate Dulce de Leche Cake</h2>
+        <p id="${id}amt">x1</p>
+        <p>$${item.price}</p>
+      </div>
+      <div id="s" class="entry">   
+          <h2>${item.name}</h2>
+          <h2>Chocolate Dulce de Leche Cake</h2>
+          <p id="${id}amt">x1</p>
+      </div> 
+    </div>`,
+  );
+}
+CafeMenu.forEach(dif_inject);

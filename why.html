@@ -82,24 +82,27 @@
                 <button class="add-btn">+</button> 
                 <button class="remove-btn">-</button>
             </div> -->
-            <div id="entries"></div>
+
         <!-- </div> -->
     </div>
     <div class="shoplist">
         <div class="shoplist-box">
             <h3>Total Price</h3>
-            <div id="1" class="entry">   
-                <h2>${item.name}</h2>
-                <h2>Chocolate Dulce de Leche Cake</h2>
-                <p id="${id}amt">x1</p>
-            <div id="s" class="entry">   
-                <h2>${item.name}</h2>
-                <h2>Chocolate Dulce de Leche Cake</h2>
-                <p id="${id}amt">x1</p>
-            </div>            
+            <div id="entries">
+                <div id="1" class="entry">   
+                    <h2>Chocolate Dulce de Leche Cake</h2>
+                    <p id="${id}amt">x1</p>
+                    <p>`$${item.price}`</p>
+                </div>
+                <div id="s" class="entry">   
+                    <h2>${item.name}</h2>
+                    <h2>Chocolate Dulce de Leche Cake</h2>
+                    <p id="${id}amt">x1</p>
+                </div>       
+            </div>
         </div>        
     </div>
-    <!-- <form action="">
+    <!-- <form action=""> 
         <label for="coupn">Coupon Code</label>
         <input type="text" name="coupon" />
         <button type="submit">Submit Code</button>
