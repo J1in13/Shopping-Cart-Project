@@ -172,19 +172,20 @@ function showitem(item) {
 //   x.textContent = "";
 // });
 
-const cartButtons = document.querySelectorAll("button.card-btn");
-cardButtons.forEach((button) =>
-  button.addEventListener("click", function (event) {
-    ditem = event.target.closest(".card").getAttribute("data-item");
-    // cart.push(event.target.closest(".card").getAttribute("data-item"));
-    console.log(ditem);
-    showitem(ditem);
-    //go find item in array
-    //items[data-item]
+// const cartButtons = document.querySelectorAll("button.card-btn");
+// cardButtons.forEach((button) =>
+//   button.addEventListener("click", function (event) {
+//     ditem = event.target.closest(".card").getAttribute("data-item");
+//     // cart.push(event.target.closest(".card").getAttribute("data-item"));
+//     console.log(ditem);
+//     showitem(ditem);
+//     //go find item in array
+//     //items[data-item]
 
 
-  }),
-);
+//   }),
+// );
+
 // showitem("Affogato123");
 // CafeMenu[20]
 
@@ -197,21 +198,39 @@ cardButtons.forEach((button) =>
 //   </div>`  
 // );
 
-function dif_inject(item) {
-  const entries = document.querySelector(".entries");
-  entries.insertAdjacentHTML(
+// function dif_inject(item) {
+//   const entries = document.querySelector(".shoplist-box");
+//   entries.insertAdjacentHTML(
+//     "beforeend",
+//     `<div id="1" class="entry"> 
+//         <h2>Chocolate Dulce de Leche Cake</h2>
+//         <p id="${id}amt">x1</p>
+//         <p>$${item.price}</p>
+//       </div>
+//       <div id="s" class="entry">   
+//           <h2>${item.name}</h2>
+//           <h2>Chocolate Dulce de Leche Cake</h2>
+//           <p id="${id}amt">x1</p>
+//       </div> 
+//     </div>`,
+//   );
+// }
+// 
+
+function dif_showitem(item) {
+  const shoplist = document.querySelector("#entries");
+
+
+  shoplist.insertAdjacentHTML(
     "beforeend",
-    `<div id="1" class="entry"> 
-        <h2>Chocolate Dulce de Leche Cake</h2>
-        <p id="${id}amt">x1</p>
-        <p>$${item.price}</p>
-      </div>
-      <div id="s" class="entry">   
-          <h2>${item.name}</h2>
-          <h2>Chocolate Dulce de Leche Cake</h2>
-          <p id="${id}amt">x1</p>
-      </div> 
-    </div>`,
+  `<div id="entries">
+    <div id="1" class="entry">   
+      <h2>${item.title}</h2>
+      <p id="amt">x1</p>
+      <p>${item.price}</p>
+    </div>   
+  </div> `,
   );
 }
-CafeMenu.forEach(dif_inject);
+// dif_showitem("AAAAAAA");
+CafeMenu.forEach(dif_showitem);
